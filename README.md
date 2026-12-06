@@ -2,6 +2,8 @@
 
 A hands-on introduction to Microsoft Fabric. Upload sample files, copy one more with a pipeline, turn them into a simple sales report with notebooks and a semantic model, then ask a data agent questions about it.
 
+The repo can also be accessed in a visual way on : https://apkola29.github.io/fabric-workshop-1/
+
 ## Start here
 
 Begin with Lab 0, then do Labs 1–6 in order, checking your results at each checkpoint. Labs 0–5 run on a Fabric trial or a paid capacity; Lab 6 needs a paid capacity and administrator-enabled Copilot settings, which [Lab 0](labs/lab-0/README.md#4-check-the-lab-6-requirements) helps you check.
