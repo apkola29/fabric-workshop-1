@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 6 · Data agent on the semantic model | Fabric Workshop</title>
+<meta name="description" content="Lab 6: create a data agent on workshop_sales_model, check its answers against expected values, and add instructions that tell it what your data does and does not contain.">
+<meta property="og:title" content="Lab 6 · Data agent on the semantic model | Fabric Workshop">
+<meta property="og:description" content="Lab 6: create a data agent on workshop_sales_model, check its answers against expected values, and add instructions that tell it what your data does and does not contain.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../static/favicon.svg?v=8e41874b" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('fw-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../../static/site.css?v=8e41874b">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sidebar"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Menu</span></button>
+  <a class="brand" href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="21" width="26" height="7" rx="2" fill="#b87333"/><rect x="3" y="12.5" width="26" height="7" rx="2" fill="#a7adb5"/><rect x="3" y="4" width="26" height="7" rx="2" fill="#e0b13a"/></svg><span>Fabric Workshop</span></a>
+  <div class="top-actions">
+    <a class="top-link" href="../../troubleshooting/">Troubleshooting</a>
+    <a class="top-link" href="https://github.com/apkola29/fabric-workshop-1" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" transform="scale(1.25)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span><span class="sr-only"> (opens in a new tab)</span></a>
+    <button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<div class="shell">
+<nav id="sidebar" class="sidebar" aria-label="Workshop">
+  <ul class="overview"><li><a href="../../">Overview</a></li></ul>
+  <p class="group">Labs</p>
+  <ol class="labnav"><li data-lab="lab-0"><a href="../../labs/lab-0/"><span class="num">0</span><span class="label">Prerequisites</span><span class="progress" data-progress="lab-0" data-total="5"><span class="count">0/5</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-1"><a href="../../labs/lab-1/"><span class="num">1</span><span class="label">Upload files and create tables</span><span class="progress" data-progress="lab-1" data-total="3"><span class="count">0/3</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-2"><a href="../../labs/lab-2/"><span class="num">2</span><span class="label">Copy a file into a table with a pipeline</span><span class="progress" data-progress="lab-2" data-total="3"><span class="count">0/3</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-3"><a href="../../labs/lab-3/"><span class="num">3</span><span class="label">Clean bronze into silver with a notebook</span><span class="progress" data-progress="lab-3" data-total="4"><span class="count">0/4</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-4"><a href="../../labs/lab-4/"><span class="num">4</span><span class="label">Spark analysis and gold modeling</span><span class="progress" data-progress="lab-4" data-total="6"><span class="count">0/6</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-5"><a href="../../labs/lab-5/"><span class="num">5</span><span class="label">Semantic model and report</span><span class="progress" data-progress="lab-5" data-total="5"><span class="count">0/5</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-6"><a href="../../labs/lab-6/" aria-current="page"><span class="num">6</span><span class="label">Data agent on the semantic model</span><span class="progress" data-progress="lab-6" data-total="6"><span class="count">0/6</span><span class="sr-only"> checkpoint items ticked</span></span></a></li></ol>
+  <p class="group">More</p>
+  <ul class="more"><li><a href="../../troubleshooting/">Troubleshooting and cleanup</a></li><li><a href="../../datasets/">Datasets</a></li><li><a href="https://github.com/apkola29/fabric-workshop-1/archive/refs/heads/main.zip">Download workshop files (ZIP)</a></li></ul>
+</nav>
+<main id="main" class="main">
+<div class="article"><article class="doc">
+<header class="lab-head"><p class="eyebrow">Lab 6</p><h1>Data agent on the semantic model</h1><ul class="chips"><li><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="sr-only">Time: </span>30–40 minutes</span></li><li><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11 2 4.5 11H9l-1 7 6.5-9H10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><span class="sr-only">Capacity: </span>Paid capacity (F2 or higher) and data agent settings</span></li></ul><p class="goal"><strong>Goal:</strong> create a data agent on <code>workshop_sales_model</code>, check its answers against expected values, and add instructions that tell it what your data does and does not contain.</p></header>
+
+<div class="content">
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Complete <a href="../lab-5/">Lab 5</a>: <code>workshop_sales_model</code> exists with its five measures.</li>
+<li>Meet the <a href="../lab-0/#4-check-the-lab-6-requirements">data agent requirements from Lab 0, step 4</a>:<ul>
+<li>your workspace is on a <strong>paid F2-or-higher (or P1-or-higher) capacity</strong> (<strong>Workspace settings &gt; Workspace type</strong> says <strong>Fabric</strong>); a trial does not support data agents;</li>
+<li>your administrator has enabled the Copilot and Azure OpenAI <a href="https://learn.microsoft.com/en-us/fabric/data-science/data-agent-tenant-settings" target="_blank" rel="noopener noreferrer">data agent tenant settings<span class="sr-only"> (opens in a new tab)</span></a>; a change can take up to an hour to apply.</li>
+</ul>
+</li>
+</ul>
+<h2 id="1-create-the-agent">1. Create the agent<a class="anchor" href="#1-create-the-agent" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><p>In the workspace choose <strong>New item</strong>, type <code>data agent</code>, and select the <strong>Data agent</strong> tile (not <strong>Operations agent</strong>). Name it <code>workshop_sales_agent</code> and select <strong>Create</strong>. Close the welcome window with <strong>Skip for now</strong>.</p>
+<p><button class="zoom" type="button"><img src="images/new-data-agent.png" alt="New item pane filtered by data agent, with the Data agent tile highlighted" width="1400" height="444" loading="lazy" decoding="async"></button></p>
+</li>
+<li><p>Select <strong>Add a data source</strong>. In the OneLake catalog, type <code>workshop_sales_model</code> in <strong>Filter by keyword</strong>, select the <strong>Semantic model</strong> row with that name (if several match, pick the one you own), and select <strong>Add</strong>.</p>
+<p><button class="zoom" type="button"><img src="images/add-data-source.png" alt="OneLake catalog window filtered by workshop_sales_model, with the semantic model row and the Add button highlighted" width="1400" height="1050" loading="lazy" decoding="async"></button></p>
+</li>
+<li><p>In the <strong>Explorer</strong> on the left (<strong>Sources</strong> tab), tick <code>workshop_sales_model</code>. This ticks all four tables. If a window about 25 tables opens, select <strong>Continue with Standard</strong>.</p>
+<p><button class="zoom" type="button"><img src="images/select-model.png" alt="Agent Explorer on the Sources tab with workshop_sales_model and its four tables ticked" width="520" height="814" loading="lazy" decoding="async"></button></p>
+</li>
+</ol>
+<p>The agent answers by writing DAX against the model, so it uses your measures. Columns you hid in Lab 5, such as the keys, are not visible to it.</p>
+<h2 id="2-ask-and-check">2. Ask and check<a class="anchor" href="#2-ask-and-check" aria-label="Link to this section">#</a></h2>
+<p>Ask each question in the chat; each answer takes about 10–20 seconds. To start a new chat, select <strong>Clear chat</strong> and confirm. To see the DAX behind an answer, select <strong>1 step completed</strong> under it, then the <strong>Analyzed…</strong> line, then <strong>Show input</strong>.</p>
+<p><button class="zoom" type="button"><img src="images/answer-and-dax.png" alt="Chat answer for orders in 2021, with 1 step completed expanded, the Analyzed line, and the DAX the agent ran" width="1400" height="766" loading="lazy" decoding="async"></button></p>
+<p>Start with these three and compare each answer with the expected value. AI answers can vary, so ask each one twice.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What was revenue by year?</td>
+<td>2019: 3,863,120.21 · 2020: 6,372,462.14 · 2021: 10,692,440.08</td>
+</tr>
+<tr>
+<td>How many orders were placed in 2021?</td>
+<td>12,525 distinct orders, not the 28,784 order lines</td>
+</tr>
+<tr>
+<td>Which five products generated the most revenue?</td>
+<td>Road-150 Red, 48 (1,205,876.99) · Road-150 Red, 62 (1,202,298.72) · Road-150 Red, 52 (1,080,637.54) · Road-150 Red, 56 (1,055,589.65) · Road-150 Red, 44 (1,005,493.87)</td>
+</tr>
+</tbody></table></div>
+<p>Then try these. The wording of an answer varies, so compare the numbers.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Which product category generated the most revenue?</td>
+<td>Road Bikes (12,000,553.14)</td>
+</tr>
+<tr>
+<td>Which product category generated the most revenue in 2021?</td>
+<td>Mountain Bikes (4,316,816.93)</td>
+</tr>
+<tr>
+<td>Which month had the highest revenue?</td>
+<td>November 2021 (1,668,735.18)</td>
+</tr>
+<tr>
+<td>How did revenue change from 2020 to 2021?</td>
+<td>Up by 4,319,977.93, about 67.8%</td>
+</tr>
+<tr>
+<td>What was the average revenue per order in 2021?</td>
+<td>853.69</td>
+</tr>
+<tr>
+<td>How many units were sold in 2020?</td>
+<td>2,733</td>
+</tr>
+</tbody></table></div>
+<p>Ask a few questions of your own as well.</p>
+<h2 id="3-add-instructions">3. Add instructions<a class="anchor" href="#3-add-instructions" aria-label="Link to this section">#</a></h2>
+<p>The agent only knows what is in the model. When a question asks for something the model does not hold, it often answers anyway. In a new chat, ask these two questions, twice each:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Without instructions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What is our profit margin?</td>
+<td>Often a made-up number, such as 92% (revenue minus tax treated as profit)</td>
+</tr>
+<tr>
+<td>Which salesperson sold the most?</td>
+<td>Often the name of a customer</td>
+</tr>
+</tbody></table></div>
+<p>Instructions tell the agent what the data means and what it does not contain. Select <strong>Agent instructions</strong> on the ribbon (under <strong>More items</strong> in a narrow window), click in the box, press Ctrl+A, paste the lines below, and click the preview area under the box to save. The change takes effect within a minute. Then ask the two questions again, twice each: both answers should now say what is missing instead of giving a number or a name.</p>
+<div class="code"><div class="code-head"><span>Text</span><button class="copy" type="button">Copy</button></div><pre><code class="language-text">Revenue is the Total Revenue measure: quantity times unit price, excluding tax.
+The data covers 2019 to 2021. It has customers and products, but no cost, profit, salesperson, or shipping information.
+If a question needs something the data does not have, say what is missing instead of estimating or substituting.</code></pre></div>
+<p><button class="zoom" type="button"><img src="images/agent-instructions.png" alt="Agent instructions tab with the Agent instructions ribbon button, the editor holding the three instruction lines, and the preview below it" width="1520" height="1410" loading="lazy" decoding="async"></button></p>
+<h2 id="4-publish">4. Publish<a class="anchor" href="#4-publish" aria-label="Link to this section">#</a></h2>
+<p>Select <strong>Publish</strong>, leave the description empty, and select <strong>Publish</strong> again. A message confirms it. The <strong>Draft</strong> / <strong>Published</strong> list switches between your working copy and the published one. Sharing needs access to both the agent and the model; do not widen permissions to make a test pass.</p>
+<section class="checkpoint-card"><h2 id="checkpoint" class="checkpoint">Checkpoint<a class="anchor" href="#checkpoint" aria-label="Link to this section">#</a></h2>
+<ul>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-6-c0"><span>The agent uses <code>workshop_sales_model</code> as its only data source.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-6-c1"><span>The revenue, order, and top-five answers match the expected values.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-6-c2"><span>At least two of the extra questions match their expected values.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-6-c3"><span>After the instructions, the profit-margin and salesperson answers say what is missing.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-6-c4"><span>I looked at the DAX behind at least one answer.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-6-c5"><span>The agent is published.</span></label></li>
+</ul>
+<p><strong>Finish:</strong> <a href="../../troubleshooting/#clean-up-when-you-finish">clean up</a> your workspace and stop any sessions.</p>
+</section>
+
+</div>
+<nav class="pager" aria-label="Lab navigation"><a class="pager-link prev" rel="prev" href="../lab-5/"><span>Previous</span><strong>Lab 5 · Semantic model and report</strong></a><a class="pager-link next" rel="next" href="../../troubleshooting/#clean-up-when-you-finish"><span>Finish</span><strong>Clean up when you finish</strong></a></nav>
+</article>
+<aside class="rail" aria-label="On this page"><p>On this page</p><ol><li><a href="#before-you-start">Before you start</a></li><li><a href="#1-create-the-agent">1. Create the agent</a></li><li><a href="#2-ask-and-check">2. Ask and check</a></li><li><a href="#3-add-instructions">3. Add instructions</a></li><li><a href="#4-publish">4. Publish</a></li><li><a href="#checkpoint">Checkpoint</a></li></ol></aside>
+</div>
+</main>
+</div>
+<footer class="footer">
+  <p>Hands-on labs for Microsoft Fabric. Sample data from <a href="../../datasets/">Microsoft Learning</a>. <a href="https://github.com/apkola29/fabric-workshop-1/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://github.com/apkola29/fabric-workshop-1/blob/main/labs/lab-6/README.md" target="_blank" rel="noopener noreferrer">View this page on GitHub<span class="sr-only"> (opens in a new tab)</span></a> · <button class="reset" type="button">Reset my progress</button></p>
+</footer>
+<script src="../../static/site.js?v=8e41874b" defer></script>
+</body>
+</html>

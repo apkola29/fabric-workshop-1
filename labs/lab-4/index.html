@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4 · Spark analysis and gold modeling | Fabric Workshop</title>
+<meta name="description" content="Lab 4: explore the sales data and build the tables for reporting.">
+<meta property="og:title" content="Lab 4 · Spark analysis and gold modeling | Fabric Workshop">
+<meta property="og:description" content="Lab 4: explore the sales data and build the tables for reporting.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../static/favicon.svg?v=8e41874b" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('fw-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../../static/site.css?v=8e41874b">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sidebar"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Menu</span></button>
+  <a class="brand" href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="21" width="26" height="7" rx="2" fill="#b87333"/><rect x="3" y="12.5" width="26" height="7" rx="2" fill="#a7adb5"/><rect x="3" y="4" width="26" height="7" rx="2" fill="#e0b13a"/></svg><span>Fabric Workshop</span></a>
+  <div class="top-actions">
+    <a class="top-link" href="../../troubleshooting/">Troubleshooting</a>
+    <a class="top-link" href="https://github.com/apkola29/fabric-workshop-1" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" transform="scale(1.25)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span><span class="sr-only"> (opens in a new tab)</span></a>
+    <button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<div class="shell">
+<nav id="sidebar" class="sidebar" aria-label="Workshop">
+  <ul class="overview"><li><a href="../../">Overview</a></li></ul>
+  <p class="group">Labs</p>
+  <ol class="labnav"><li data-lab="lab-0"><a href="../../labs/lab-0/"><span class="num">0</span><span class="label">Prerequisites</span><span class="progress" data-progress="lab-0" data-total="5"><span class="count">0/5</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-1"><a href="../../labs/lab-1/"><span class="num">1</span><span class="label">Upload files and create tables</span><span class="progress" data-progress="lab-1" data-total="3"><span class="count">0/3</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-2"><a href="../../labs/lab-2/"><span class="num">2</span><span class="label">Copy a file into a table with a pipeline</span><span class="progress" data-progress="lab-2" data-total="3"><span class="count">0/3</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-3"><a href="../../labs/lab-3/"><span class="num">3</span><span class="label">Clean bronze into silver with a notebook</span><span class="progress" data-progress="lab-3" data-total="4"><span class="count">0/4</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-4"><a href="../../labs/lab-4/" aria-current="page"><span class="num">4</span><span class="label">Spark analysis and gold modeling</span><span class="progress" data-progress="lab-4" data-total="6"><span class="count">0/6</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-5"><a href="../../labs/lab-5/"><span class="num">5</span><span class="label">Semantic model and report</span><span class="progress" data-progress="lab-5" data-total="5"><span class="count">0/5</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-6"><a href="../../labs/lab-6/"><span class="num">6</span><span class="label">Data agent on the semantic model</span><span class="progress" data-progress="lab-6" data-total="6"><span class="count">0/6</span><span class="sr-only"> checkpoint items ticked</span></span></a></li></ol>
+  <p class="group">More</p>
+  <ul class="more"><li><a href="../../troubleshooting/">Troubleshooting and cleanup</a></li><li><a href="../../datasets/">Datasets</a></li><li><a href="https://github.com/apkola29/fabric-workshop-1/archive/refs/heads/main.zip">Download workshop files (ZIP)</a></li></ul>
+</nav>
+<main id="main" class="main">
+<div class="article"><article class="doc">
+<header class="lab-head"><p class="eyebrow">Lab 4</p><h1>Spark analysis and gold modeling</h1><ul class="chips"><li><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="sr-only">Time: </span>40–50 minutes</span></li><li><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11 2 4.5 11H9l-1 7 6.5-9H10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><span class="sr-only">Capacity: </span>Trial or paid</span></li></ul><p class="goal"><strong>Goal:</strong> explore the sales data and build the tables for reporting.</p></header>
+<section class="files" aria-labelledby="files-h"><h2 id="files-h"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Files for this lab</h2><ul><li><a href="assets/04-build-gold.ipynb" download>04-build-gold.ipynb</a><span>Notebook · 6 KB</span></li></ul></section>
+<div class="content">
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Complete <a href="../lab-3/">Lab 3</a>.</li>
+<li>Have <a href="assets/04-build-gold.ipynb">04-build-gold.ipynb</a> from the workshop download ready.</li>
+</ul>
+<p>Import it with the <a href="../lab-3/#import-and-run-a-notebook">notebook steps</a>, attach <code>workshop_lakehouse</code> as the default lakehouse, and select <strong>Run all</strong>; it takes about a minute and a half. No new data or connection is needed.</p>
+<h2 id="what-the-notebook-does">What the notebook does<a class="anchor" href="#what-the-notebook-does" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Confirms <code>sales_silver</code> and <code>product_silver</code> exist.</li>
+<li>Explores annual sales with a DataFrame and a Spark SQL temporary view.</li>
+<li>Shows revenue and units by year, which you chart below.</li>
+<li>Creates date, customer, and product dimensions and a sales fact table in <code>dbo</code>.</li>
+<li>Validates unique keys, row counts, join completeness, and revenue.</li>
+</ol>
+<p><strong>Gold</strong> is the business-ready layer. In a <strong>star schema</strong>, the sales facts sit in the center and link to descriptive date, customer, and product tables:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>One row per</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dim_date</code></td>
+<td>calendar day</td>
+<td>integer <code>DateKey</code> (<code>yyyyMMdd</code>)</td>
+</tr>
+<tr>
+<td><code>dim_customer</code></td>
+<td>normalized name and email pair</td>
+<td>SHA-256 <code>CustomerKey</code></td>
+</tr>
+<tr>
+<td><code>dim_product</code></td>
+<td>exact item name</td>
+<td>SHA-256 <code>ProductKey</code></td>
+</tr>
+<tr>
+<td><code>fact_sales</code></td>
+<td>sales order line</td>
+<td><code>(SalesOrderNumber, SalesOrderLineNumber)</code></td>
+</tr>
+</tbody></table></div>
+<p>The hash keys are repeatable, each run rebuilds all four tables, and <code>dim_product</code> holds only the products that appear in the sales.</p>
+<h2 id="chart-the-result">Chart the result<a class="anchor" href="#chart-the-result" aria-label="Link to this section">#</a></h2>
+<p>The output of the first cell is a table of revenue and units by year. Under it, select <strong>New chart</strong> (the tab is named <strong>Chart 2</strong>), choose the bar chart <strong>Sum of Revenue by Year</strong>, then <strong>Start editing</strong> and check that <strong>X-axis</strong> is <code>Year</code> and <strong>Y-axis</strong> is <code>Revenue</code>. The chart is saved with the cell output.</p>
+<p><button class="zoom" type="button"><img src="images/chart.png" alt="Notebook output with the Table tab, New chart highlighted, and a bar chart of Sum of Revenue by Year with its chart settings" width="1400" height="1015" loading="lazy" decoding="async"></button></p>
+<h2 id="query-the-gold-tables">Query the gold tables<a class="anchor" href="#query-the-gold-tables" aria-label="Link to this section">#</a></h2>
+<p>Open the lakehouse&#39;s <strong>SQL analytics endpoint</strong> (<strong>Analyze data with</strong> &gt; <strong>SQL analytics endpoint</strong>; not a notebook cell), choose <strong>New SQL query</strong>, and run:</p>
+<div class="code"><div class="code-head"><span>SQL</span><button class="copy" type="button">Copy</button></div><pre><code class="language-sql">SELECT d.Year, SUM(f.Revenue) AS Revenue, SUM(f.Quantity) AS Units
+FROM dbo.fact_sales AS f
+JOIN dbo.dim_date AS d ON f.DateKey = d.DateKey
+GROUP BY d.Year
+ORDER BY d.Year;</code></pre></div>
+<p>Compare it with the notebook result. If a table is not listed, select <strong>Sync metadata from the Lakehouse</strong> on the <strong>Home</strong> tab.</p>
+<section class="checkpoint-card"><h2 id="checkpoint" class="checkpoint">Checkpoint<a class="anchor" href="#checkpoint" aria-label="Link to this section">#</a></h2>
+<ul>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-4-c0"><span>All four gold tables exist.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-4-c1"><span><code>dim_customer</code> has <strong>12,427</strong> customers, <code>dim_product</code> has <strong>130</strong> sold products, and <code>dim_date</code> has <strong>1,096</strong> calendar days.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-4-c2"><span><code>fact_sales</code> has <strong>32,718</strong> rows, and the fact-to-dimension orphan checks return <strong>0</strong>.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-4-c3"><span>Gold revenue is <strong>20,928,022.4307</strong>, equal to silver.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-4-c4"><span>Revenue by year is <strong>3,863,120.2134</strong>, <strong>6,372,462.1414</strong>, and <strong>10,692,440.0759</strong> for 2019, 2020, and 2021.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-4-c5"><span>I can explain why joining on unique dimension keys keeps the number of sales lines unchanged.</span></label></li>
+</ul>
+</section>
+
+</div>
+<nav class="pager" aria-label="Lab navigation"><a class="pager-link prev" rel="prev" href="../lab-3/"><span>Previous</span><strong>Lab 3 · Clean bronze into silver with a notebook</strong></a><a class="pager-link next" rel="next" href="../lab-5/"><span>Next</span><strong>Lab 5 · Semantic model and report</strong></a></nav>
+</article>
+<aside class="rail" aria-label="On this page"><p>On this page</p><ol><li><a href="#before-you-start">Before you start</a></li><li><a href="#what-the-notebook-does">What the notebook does</a></li><li><a href="#chart-the-result">Chart the result</a></li><li><a href="#query-the-gold-tables">Query the gold tables</a></li><li><a href="#checkpoint">Checkpoint</a></li></ol></aside>
+</div>
+</main>
+</div>
+<footer class="footer">
+  <p>Hands-on labs for Microsoft Fabric. Sample data from <a href="../../datasets/">Microsoft Learning</a>. <a href="https://github.com/apkola29/fabric-workshop-1/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://github.com/apkola29/fabric-workshop-1/blob/main/labs/lab-4/README.md" target="_blank" rel="noopener noreferrer">View this page on GitHub<span class="sr-only"> (opens in a new tab)</span></a> · <button class="reset" type="button">Reset my progress</button></p>
+</footer>
+<script src="../../static/site.js?v=8e41874b" defer></script>
+</body>
+</html>

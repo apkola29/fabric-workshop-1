@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2 · Copy a file into a table with a pipeline | Fabric Workshop</title>
+<meta name="description" content="Lab 2: use a pipeline to copy orders.csv from a public URL straight into a lakehouse table.">
+<meta property="og:title" content="Lab 2 · Copy a file into a table with a pipeline | Fabric Workshop">
+<meta property="og:description" content="Lab 2: use a pipeline to copy orders.csv from a public URL straight into a lakehouse table.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../static/favicon.svg?v=8e41874b" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('fw-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../../static/site.css?v=8e41874b">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sidebar"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Menu</span></button>
+  <a class="brand" href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="21" width="26" height="7" rx="2" fill="#b87333"/><rect x="3" y="12.5" width="26" height="7" rx="2" fill="#a7adb5"/><rect x="3" y="4" width="26" height="7" rx="2" fill="#e0b13a"/></svg><span>Fabric Workshop</span></a>
+  <div class="top-actions">
+    <a class="top-link" href="../../troubleshooting/">Troubleshooting</a>
+    <a class="top-link" href="https://github.com/apkola29/fabric-workshop-1" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" transform="scale(1.25)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span><span class="sr-only"> (opens in a new tab)</span></a>
+    <button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<div class="shell">
+<nav id="sidebar" class="sidebar" aria-label="Workshop">
+  <ul class="overview"><li><a href="../../">Overview</a></li></ul>
+  <p class="group">Labs</p>
+  <ol class="labnav"><li data-lab="lab-0"><a href="../../labs/lab-0/"><span class="num">0</span><span class="label">Prerequisites</span><span class="progress" data-progress="lab-0" data-total="5"><span class="count">0/5</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-1"><a href="../../labs/lab-1/"><span class="num">1</span><span class="label">Upload files and create tables</span><span class="progress" data-progress="lab-1" data-total="3"><span class="count">0/3</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-2"><a href="../../labs/lab-2/" aria-current="page"><span class="num">2</span><span class="label">Copy a file into a table with a pipeline</span><span class="progress" data-progress="lab-2" data-total="3"><span class="count">0/3</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-3"><a href="../../labs/lab-3/"><span class="num">3</span><span class="label">Clean bronze into silver with a notebook</span><span class="progress" data-progress="lab-3" data-total="4"><span class="count">0/4</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-4"><a href="../../labs/lab-4/"><span class="num">4</span><span class="label">Spark analysis and gold modeling</span><span class="progress" data-progress="lab-4" data-total="6"><span class="count">0/6</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-5"><a href="../../labs/lab-5/"><span class="num">5</span><span class="label">Semantic model and report</span><span class="progress" data-progress="lab-5" data-total="5"><span class="count">0/5</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-6"><a href="../../labs/lab-6/"><span class="num">6</span><span class="label">Data agent on the semantic model</span><span class="progress" data-progress="lab-6" data-total="6"><span class="count">0/6</span><span class="sr-only"> checkpoint items ticked</span></span></a></li></ol>
+  <p class="group">More</p>
+  <ul class="more"><li><a href="../../troubleshooting/">Troubleshooting and cleanup</a></li><li><a href="../../datasets/">Datasets</a></li><li><a href="https://github.com/apkola29/fabric-workshop-1/archive/refs/heads/main.zip">Download workshop files (ZIP)</a></li></ul>
+</nav>
+<main id="main" class="main">
+<div class="article"><article class="doc">
+<header class="lab-head"><p class="eyebrow">Lab 2</p><h1>Copy a file into a table with a pipeline</h1><ul class="chips"><li><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="sr-only">Time: </span>25–35 minutes</span></li><li><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11 2 4.5 11H9l-1 7 6.5-9H10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><span class="sr-only">Capacity: </span>Trial or paid</span></li></ul><p class="goal"><strong>Goal:</strong> use a pipeline to copy <code>orders.csv</code> from a public URL straight into a lakehouse table.</p></header>
+<section class="files" aria-labelledby="files-h"><h2 id="files-h"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Files for this lab</h2><ul><li><a href="assets/orders.csv" download>orders.csv</a><span>CSV file · 20 KB</span></li></ul></section>
+<div class="content">
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Complete <a href="../lab-1/">Lab 1</a> and use the same workspace and lakehouse.</li>
+<li>Open the <a href="https://raw.githubusercontent.com/MicrosoftLearning/dp-data/e8a49698a1325005ee928e50adce084cfb090131/orders.csv" target="_blank" rel="noopener noreferrer">source file<span class="sr-only"> (opens in a new tab)</span></a> in your browser. It should show CSV text starting with <code>SalesOrderID,OrderDate,...</code>, not a GitHub page.</li>
+</ul>
+<p>The pipeline has one <strong>Copy data</strong> activity. The HTTP connection you create needs no credentials. The same <a href="assets/orders.csv">orders.csv</a> is in your workshop download.</p>
+<h2 id="1-create-the-pipeline">1. Create the pipeline<a class="anchor" href="#1-create-the-pipeline" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><p>In your workspace choose <strong>New item &gt; Pipeline</strong>. Replace the suggested name <code>Pipeline_1</code> with <code>ingest_workshop_files</code> and select <strong>Create</strong>.</p>
+<p><button class="zoom" type="button"><img src="images/new-pipeline.png" alt="Screenshot of the New Pipeline dialog." width="1208" height="580" loading="lazy" decoding="async"></button></p>
+</li>
+<li><p>On the <strong>Home</strong> tab, open the <strong>Copy data</strong> list and choose <strong>Add copy data activity</strong> (the last item, not <strong>Add copy job activity</strong>).</p>
+</li>
+<li><p>On the <strong>General</strong> tab, set <strong>Name</strong> to <code>copy_orders</code>.</p>
+<p><button class="zoom" type="button"><img src="images/copy-activity.png" alt="Screenshot of the copy_orders activity and its General tab." width="1225" height="998" loading="lazy" decoding="async"></button></p>
+</li>
+</ol>
+<h2 id="2-configure-the-source">2. Configure the source<a class="anchor" href="#2-configure-the-source" aria-label="Link to this section">#</a></h2>
+<p>Select the <strong>Source</strong> tab. Open the <strong>Connection</strong> list, choose <strong>Browse all</strong>, search for <code>http</code>, and select <strong>Http</strong>. Enter the Url and select <strong>Connect</strong>. Leave <strong>Connection name</strong> as it is; <strong>Authentication kind</strong> is already <strong>Anonymous</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Url</td>
+<td><code>https://raw.githubusercontent.com</code></td>
+</tr>
+<tr>
+<td>Authentication kind</td>
+<td><strong>Anonymous</strong></td>
+</tr>
+</tbody></table></div>
+<p><button class="zoom" type="button"><img src="images/connection.png" alt="Screenshot of the HTTP connection form." width="1400" height="1050" loading="lazy" decoding="async"></button></p>
+<p>Back on the <strong>Source</strong> tab, set:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Relative URL</td>
+<td><code>MicrosoftLearning/dp-data/e8a49698a1325005ee928e50adce084cfb090131/orders.csv</code></td>
+</tr>
+<tr>
+<td>File format</td>
+<td><strong>DelimitedText</strong></td>
+</tr>
+</tbody></table></div>
+<p><button class="zoom" type="button"><img src="images/source.png" alt="Screenshot of the Source tab." width="1400" height="381" loading="lazy" decoding="async"></button></p>
+<p>Select the <strong>Settings</strong> button next to <strong>File format</strong> and check that <strong>First row as header</strong> is ticked (it is by default). Without it the columns would be named <code>Prop_0</code>, <code>Prop_1</code>, … and the header line would load as a data row. Select <strong>OK</strong>.</p>
+<p><button class="zoom" type="button"><img src="images/source-format-settings.png" alt="Screenshot of the File format settings dialog with First row as header ticked." width="1240" height="1120" loading="lazy" decoding="async"></button></p>
+<h2 id="3-configure-the-destination">3. Configure the destination<a class="anchor" href="#3-configure-the-destination" aria-label="Link to this section">#</a></h2>
+<p>Select the <strong>Destination</strong> tab and set:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Connection</td>
+<td><code>workshop_lakehouse</code> (open the list, choose <strong>Browse all</strong>, then <strong>OneLake catalog</strong>; if several <code>workshop_lakehouse</code> rows appear, pick the one whose <strong>Location</strong> is your workspace)</td>
+</tr>
+<tr>
+<td>Root folder</td>
+<td><strong>Tables</strong></td>
+</tr>
+<tr>
+<td>Table</td>
+<td>select <strong>+ New</strong>, enter schema <code>dbo</code> and table <code>order_table</code>, then <strong>Create</strong></td>
+</tr>
+<tr>
+<td>Table action</td>
+<td><strong>Overwrite</strong></td>
+</tr>
+</tbody></table></div>
+<p><button class="zoom" type="button"><img src="images/destination.png" alt="Screenshot of the Destination tab." width="1400" height="469" loading="lazy" decoding="async"></button></p>
+<p><strong>Overwrite</strong> replaces the table&#39;s data and schema each time the pipeline runs, so you can run it again safely. The default, <strong>Append</strong>, adds another 542 rows on every run.</p>
+<h2 id="4-run-and-check">4. Run and check<a class="anchor" href="#4-run-and-check" aria-label="Link to this section">#</a></h2>
+<p>Select <strong>Save</strong>, wait until it greys out, then select <strong>Run</strong>. The <strong>Output</strong> tab opens below the canvas: confirm <code>copy_orders</code> shows <strong>Succeeded</strong>.</p>
+<p><button class="zoom" type="button"><img src="images/run.png" alt="Screenshot of the Output tab showing Succeeded." width="1400" height="356" loading="lazy" decoding="async"></button></p>
+<p>In the lakehouse, refresh <strong>Tables &gt; dbo</strong>. <code>order_table</code> is listed. Every column shows the <strong>ABC</strong> (text) icon: the pipeline copies the file as text, and Lab 3 converts the types.</p>
+<p><button class="zoom" type="button"><img src="images/table.png" alt="Screenshot of order_table under Tables." width="1400" height="653" loading="lazy" decoding="async"></button></p>
+<p>In the SQL analytics endpoint (lakehouse &gt; <strong>Analyze data with</strong> &gt; <strong>SQL analytics endpoint</strong>), run the query below. If <code>order_table</code> is not listed, select <strong>Sync metadata from the Lakehouse</strong> on the <strong>Home</strong> tab first.</p>
+<div class="code"><div class="code-head"><span>SQL</span><button class="copy" type="button">Copy</button></div><pre><code class="language-sql">SELECT COUNT_BIG(*) AS OrderLines FROM dbo.order_table;</code></pre></div>
+<p>The result must be <strong>542</strong>. Run the pipeline once more and repeat the query: it must still be <strong>542</strong>.</p>
+<p>If your network blocks the public source, upload the bundled <code>orders.csv</code> to <strong>Files</strong> and load it as <code>dbo.order_table</code> the way you did in Lab 1, then continue.</p>
+<section class="checkpoint-card"><h2 id="checkpoint" class="checkpoint">Checkpoint<a class="anchor" href="#checkpoint" aria-label="Link to this section">#</a></h2>
+<ul>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-2-c0"><span>My pipeline has one <strong>Copy data</strong> activity with <strong>First row as header</strong> selected and <strong>Table action</strong> set to <strong>Overwrite</strong>.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-2-c1"><span>The <code>copy_orders</code> activity shows <strong>Succeeded</strong> on the <strong>Output</strong> tab.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-2-c2"><span><code>dbo.order_table</code> contains <strong>542</strong> rows.</span></label></li>
+</ul>
+</section>
+
+</div>
+<nav class="pager" aria-label="Lab navigation"><a class="pager-link prev" rel="prev" href="../lab-1/"><span>Previous</span><strong>Lab 1 · Upload files and create tables</strong></a><a class="pager-link next" rel="next" href="../lab-3/"><span>Next</span><strong>Lab 3 · Clean bronze into silver with a notebook</strong></a></nav>
+</article>
+<aside class="rail" aria-label="On this page"><p>On this page</p><ol><li><a href="#before-you-start">Before you start</a></li><li><a href="#1-create-the-pipeline">1. Create the pipeline</a></li><li><a href="#2-configure-the-source">2. Configure the source</a></li><li><a href="#3-configure-the-destination">3. Configure the destination</a></li><li><a href="#4-run-and-check">4. Run and check</a></li><li><a href="#checkpoint">Checkpoint</a></li></ol></aside>
+</div>
+</main>
+</div>
+<footer class="footer">
+  <p>Hands-on labs for Microsoft Fabric. Sample data from <a href="../../datasets/">Microsoft Learning</a>. <a href="https://github.com/apkola29/fabric-workshop-1/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://github.com/apkola29/fabric-workshop-1/blob/main/labs/lab-2/README.md" target="_blank" rel="noopener noreferrer">View this page on GitHub<span class="sr-only"> (opens in a new tab)</span></a> · <button class="reset" type="button">Reset my progress</button></p>
+</footer>
+<script src="../../static/site.js?v=8e41874b" defer></script>
+</body>
+</html>
