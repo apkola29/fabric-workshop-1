@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3 · Clean bronze into silver with a notebook | Fabric Workshop</title>
+<meta name="description" content="Lab 3: use a supplied notebook to check the tables from Labs 1 and 2 and clean them into silver tables.">
+<meta property="og:title" content="Lab 3 · Clean bronze into silver with a notebook | Fabric Workshop">
+<meta property="og:description" content="Lab 3: use a supplied notebook to check the tables from Labs 1 and 2 and clean them into silver tables.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../static/favicon.svg?v=8e41874b" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('fw-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../../static/site.css?v=8e41874b">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sidebar"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Menu</span></button>
+  <a class="brand" href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="21" width="26" height="7" rx="2" fill="#b87333"/><rect x="3" y="12.5" width="26" height="7" rx="2" fill="#a7adb5"/><rect x="3" y="4" width="26" height="7" rx="2" fill="#e0b13a"/></svg><span>Fabric Workshop</span></a>
+  <div class="top-actions">
+    <a class="top-link" href="../../troubleshooting/">Troubleshooting</a>
+    <a class="top-link" href="https://github.com/apkola29/fabric-workshop-1" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" transform="scale(1.25)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span><span class="sr-only"> (opens in a new tab)</span></a>
+    <button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<div class="shell">
+<nav id="sidebar" class="sidebar" aria-label="Workshop">
+  <ul class="overview"><li><a href="../../">Overview</a></li></ul>
+  <p class="group">Labs</p>
+  <ol class="labnav"><li data-lab="lab-0"><a href="../../labs/lab-0/"><span class="num">0</span><span class="label">Prerequisites</span><span class="progress" data-progress="lab-0" data-total="4"><span class="count">0/4</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-1"><a href="../../labs/lab-1/"><span class="num">1</span><span class="label">Upload files and create tables</span><span class="progress" data-progress="lab-1" data-total="3"><span class="count">0/3</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-2"><a href="../../labs/lab-2/"><span class="num">2</span><span class="label">Copy a file into a table with a pipeline</span><span class="progress" data-progress="lab-2" data-total="3"><span class="count">0/3</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-3"><a href="../../labs/lab-3/" aria-current="page"><span class="num">3</span><span class="label">Clean bronze into silver with a notebook</span><span class="progress" data-progress="lab-3" data-total="4"><span class="count">0/4</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-4"><a href="../../labs/lab-4/"><span class="num">4</span><span class="label">Spark analysis and gold modeling</span><span class="progress" data-progress="lab-4" data-total="5"><span class="count">0/5</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-5"><a href="../../labs/lab-5/"><span class="num">5</span><span class="label">Semantic model and report</span><span class="progress" data-progress="lab-5" data-total="5"><span class="count">0/5</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-6"><a href="../../labs/lab-6/"><span class="num">6</span><span class="label">Data agent on the semantic model</span><span class="progress" data-progress="lab-6" data-total="6"><span class="count">0/6</span><span class="sr-only"> checkpoint items ticked</span></span></a></li></ol>
+  <p class="group">More</p>
+  <ul class="more"><li><a href="../../troubleshooting/">Troubleshooting and cleanup</a></li><li><a href="../../datasets/">Datasets</a></li></ul>
+</nav>
+<main id="main" class="main">
+<div class="article"><article class="doc">
+<header class="lab-head"><p class="eyebrow">Lab 3</p><h1>Clean bronze into silver with a notebook</h1><ul class="chips"><li><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="sr-only">Time: </span>35–45 minutes</span></li><li><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11 2 4.5 11H9l-1 7 6.5-9H10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><span class="sr-only">Capacity: </span>Trial or paid</span></li></ul><p class="goal"><strong>Goal:</strong> use a supplied notebook to check the tables from Labs 1 and 2 and clean them into silver tables.</p></header>
+<section class="files" aria-labelledby="files-h"><h2 id="files-h"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Files for this lab</h2><ul><li><a href="assets/03-process-sales.ipynb" download>03-process-sales.ipynb</a><span>Notebook · 6 KB</span></li></ul></section>
+<div class="content">
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Complete <a href="../lab-2/">Lab 2</a>: <code>sales</code>, <code>products</code>, and <code>orders</code> exist under <strong>Tables &gt; dbo</strong>.</li>
+<li>Download <a href="assets/03-process-sales.ipynb">03-process-sales.ipynb</a> to your computer. On the workshop site, use <strong>Files for this lab</strong>. On GitHub, open the file and select <strong>Download raw file</strong> (the download icon).</li>
+</ul>
+<h2 id="import-and-run-a-notebook">Import and run a notebook<a class="anchor" href="#import-and-run-a-notebook" aria-label="Link to this section">#</a></h2>
+<p>These steps apply to both notebooks in this workshop (Labs 3 and 4).</p>
+<ol>
+<li><p>In your workspace, select <strong>Import &gt; Notebook &gt; From this computer</strong>, then <strong>Upload</strong> in the <strong>Import status</strong> pane and choose the <code>.ipynb</code> file. Import it as a notebook, not as a lakehouse file.</p>
+<p><button class="zoom" type="button"><img src="images/notebook-import.png" alt="Notebook submenu with From this computer selected as the import option" width="1010" height="72" loading="lazy" decoding="async"></button></p>
+</li>
+<li><p>Select the notebook to open it. It is already named after the file.</p>
+</li>
+<li><p>Under <strong>Data items</strong>, select <strong>Add data items &gt; From OneLake catalog</strong>. Pick the row named <code>workshop_lakehouse</code> whose <strong>Location</strong> is your workspace (<code>fabric-workshop-&lt;initials&gt;</code>) and select <strong>Add</strong>. It becomes the default lakehouse, shown with a pin icon.</p>
+<p><button class="zoom" type="button"><img src="images/add-data-items.png" alt="Notebook Explorer on the Data items tab with Add data items open and From OneLake catalog highlighted" width="460" height="719" loading="lazy" decoding="async"></button></p>
+<p><button class="zoom" type="button"><img src="images/onelake-catalog.png" alt="OneLake catalog window with the workshop_lakehouse row in the fabric-workshop workspace and the Add button highlighted" width="1400" height="447" loading="lazy" decoding="async"></button></p>
+</li>
+<li><p>Leave the language as <strong>PySpark</strong> and the runtime as it is.</p>
+</li>
+<li><p>Select <strong>Run all</strong> on the <strong>Home</strong> tab; it takes about a minute. To read each output as it appears, run the cells one at a time instead. If you change the default lakehouse after the session starts, select <strong>Stop session</strong> and run again.</p>
+<p><button class="zoom" type="button"><img src="images/run-all.png" alt="Notebook Home tab with Run all and Stop session highlighted, and the last output line of the finished run" width="1162" height="232" loading="lazy" decoding="async"></button></p>
+</li>
+<li><p>Select <strong>Stop session</strong> when you finish or take a break.</p>
+</li>
+</ol>
+<h2 id="what-this-notebook-does">What this notebook does<a class="anchor" href="#what-this-notebook-does" aria-label="Link to this section">#</a></h2>
+<p><strong>Bronze</strong> is the data you loaded as tables in Labs 1 and 2. <strong>Silver</strong> is the same data, checked and cleaned. The notebook reads tables only, not the CSV files.</p>
+<ol>
+<li>Checks that <code>sales</code>, <code>products</code>, and <code>orders</code> exist and have the expected row counts.</li>
+<li>Writes <code>sales_silver</code>: trimmed names, lowercase email, typed dates and amounts, plus <code>Year</code>, <code>Month</code>, and <code>Revenue</code> (quantity × unit price, excluding tax).</li>
+<li>Writes <code>products_silver</code> with typed columns, after checking that every product is complete and unique.</li>
+<li>Writes <code>orders_silver</code> with typed columns and a <code>MonthStart</code> date. The Lab 2 pipeline loaded every <code>orders</code> column as text, so this step sets the types.</li>
+</ol>
+<p>Rerunning replaces the silver tables. If a check fails, the message says which table to load or run again.</p>
+<section class="checkpoint-card"><h2 id="checkpoint" class="checkpoint">Checkpoint<a class="anchor" href="#checkpoint" aria-label="Link to this section">#</a></h2>
+<p>The notebook stops with an error if a check fails. When it finishes, you should see:</p>
+<ul>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-3-c0"><span>The row counts by year: <code>{2019: 1201, 2020: 2733, 2021: 28784}</code>.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-3-c1"><span><code>sales_silver</code> has <strong>32,718</strong> rows, and revenue excluding tax prints as <code>20928022.4307</code>; tax stays a separate field.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-3-c2"><span><code>products_silver</code> has <strong>295</strong> rows.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-3-c3"><span><code>orders_silver</code> has <strong>542</strong> rows.</span></label></li>
+</ul>
+</section>
+
+</div>
+<nav class="pager" aria-label="Lab navigation"><a class="pager-link prev" rel="prev" href="../lab-2/"><span>Previous</span><strong>Lab 2 · Copy a file into a table with a pipeline</strong></a><a class="pager-link next" rel="next" href="../lab-4/"><span>Next</span><strong>Lab 4 · Spark analysis and gold modeling</strong></a></nav>
+</article>
+<aside class="rail" aria-label="On this page"><p>On this page</p><ol><li><a href="#before-you-start">Before you start</a></li><li><a href="#import-and-run-a-notebook">Import and run a notebook</a></li><li><a href="#what-this-notebook-does">What this notebook does</a></li><li><a href="#checkpoint">Checkpoint</a></li></ol></aside>
+</div>
+</main>
+</div>
+<footer class="footer">
+  <p>Hands-on labs for Microsoft Fabric. Sample data from <a href="../../datasets/">Microsoft Learning</a>. <a href="https://github.com/apkola29/fabric-workshop-1/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://github.com/apkola29/fabric-workshop-1/blob/main/labs/lab-3/README.md" target="_blank" rel="noopener noreferrer">View this page on GitHub<span class="sr-only"> (opens in a new tab)</span></a> · <button class="reset" type="button">Reset my progress</button></p>
+</footer>
+<script src="../../static/site.js?v=8e41874b" defer></script>
+</body>
+</html>

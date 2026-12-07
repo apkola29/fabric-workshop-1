@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 5 · Semantic model and report | Fabric Workshop</title>
+<meta name="description" content="Lab 5: build a Direct Lake semantic model with measures on the gold tables, and a report on top of it.">
+<meta property="og:title" content="Lab 5 · Semantic model and report | Fabric Workshop">
+<meta property="og:description" content="Lab 5: build a Direct Lake semantic model with measures on the gold tables, and a report on top of it.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../static/favicon.svg?v=8e41874b" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('fw-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../../static/site.css?v=8e41874b">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sidebar"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Menu</span></button>
+  <a class="brand" href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="21" width="26" height="7" rx="2" fill="#b87333"/><rect x="3" y="12.5" width="26" height="7" rx="2" fill="#a7adb5"/><rect x="3" y="4" width="26" height="7" rx="2" fill="#e0b13a"/></svg><span>Fabric Workshop</span></a>
+  <div class="top-actions">
+    <a class="top-link" href="../../troubleshooting/">Troubleshooting</a>
+    <a class="top-link" href="https://github.com/apkola29/fabric-workshop-1" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" transform="scale(1.25)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span><span class="sr-only"> (opens in a new tab)</span></a>
+    <button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<div class="shell">
+<nav id="sidebar" class="sidebar" aria-label="Workshop">
+  <ul class="overview"><li><a href="../../">Overview</a></li></ul>
+  <p class="group">Labs</p>
+  <ol class="labnav"><li data-lab="lab-0"><a href="../../labs/lab-0/"><span class="num">0</span><span class="label">Prerequisites</span><span class="progress" data-progress="lab-0" data-total="4"><span class="count">0/4</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-1"><a href="../../labs/lab-1/"><span class="num">1</span><span class="label">Upload files and create tables</span><span class="progress" data-progress="lab-1" data-total="3"><span class="count">0/3</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-2"><a href="../../labs/lab-2/"><span class="num">2</span><span class="label">Copy a file into a table with a pipeline</span><span class="progress" data-progress="lab-2" data-total="3"><span class="count">0/3</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-3"><a href="../../labs/lab-3/"><span class="num">3</span><span class="label">Clean bronze into silver with a notebook</span><span class="progress" data-progress="lab-3" data-total="4"><span class="count">0/4</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-4"><a href="../../labs/lab-4/"><span class="num">4</span><span class="label">Spark analysis and gold modeling</span><span class="progress" data-progress="lab-4" data-total="5"><span class="count">0/5</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-5"><a href="../../labs/lab-5/" aria-current="page"><span class="num">5</span><span class="label">Semantic model and report</span><span class="progress" data-progress="lab-5" data-total="5"><span class="count">0/5</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-6"><a href="../../labs/lab-6/"><span class="num">6</span><span class="label">Data agent on the semantic model</span><span class="progress" data-progress="lab-6" data-total="6"><span class="count">0/6</span><span class="sr-only"> checkpoint items ticked</span></span></a></li></ol>
+  <p class="group">More</p>
+  <ul class="more"><li><a href="../../troubleshooting/">Troubleshooting and cleanup</a></li><li><a href="../../datasets/">Datasets</a></li></ul>
+</nav>
+<main id="main" class="main">
+<div class="article"><article class="doc">
+<header class="lab-head"><p class="eyebrow">Lab 5</p><h1>Semantic model and report</h1><ul class="chips"><li><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="sr-only">Time: </span>35–45 minutes</span></li><li><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11 2 4.5 11H9l-1 7 6.5-9H10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><span class="sr-only">Capacity: </span>Trial or paid; Power BI authoring permissions (Copilot option: paid or Copilot capacity)</span></li></ul><p class="goal"><strong>Goal:</strong> build a Direct Lake semantic model with measures on the gold tables, and a report on top of it.</p></header>
+
+<div class="content">
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Complete <a href="../lab-4/">Lab 4</a>: <code>dim_date</code>, <code>dim_customer</code>, <code>dim_product</code>, and <code>fact_sales</code> exist.</li>
+<li>Use an account that can create semantic models and reports in your workspace. This lab runs in the browser; Power BI Desktop is not required.</li>
+</ul>
+<h2 id="1-create-the-model">1. Create the model<a class="anchor" href="#1-create-the-model" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><p>In <code>workshop_lakehouse</code>, select <strong>New semantic model</strong> on the <strong>Home</strong> tab (not <strong>New semantic view</strong>). The window can take about 20 seconds to open.</p>
+<p><button class="zoom" type="button"><img src="images/new-semantic-model.png" alt="Lakehouse Home tab with New semantic model highlighted, next to New semantic view" width="1392" height="140" loading="lazy" decoding="async"></button></p>
+</li>
+<li><p>Name it as below. Under <strong>dbo</strong>, tick the boxes in front of <code>dim_customer</code>, <code>dim_date</code>, <code>dim_product</code>, and <code>fact_sales</code> (click the box, not the name), then select <strong>Confirm</strong>.</p>
+<div class="code"><div class="code-head"><span>Text</span><button class="copy" type="button">Copy</button></div><pre><code class="language-text">workshop_sales_model</code></pre></div>
+<p><button class="zoom" type="button"><img src="images/select-tables.png" alt="New semantic model window with the name box, the four gold tables ticked under dbo, and the Confirm button" width="640" height="961" loading="lazy" decoding="async"></button></p>
+</li>
+</ol>
+<p>After about 30 seconds the model opens in <strong>Editing</strong> mode. The editor saves your changes automatically.</p>
+<p>This is a <strong>Direct Lake on OneLake</strong> model: it reads the Delta tables from OneLake directly, so there is no data copy to import, and a refresh only points the model at the latest table files (a few seconds).</p>
+<h2 id="2-add-the-relationships">2. Add the relationships<a class="anchor" href="#2-add-the-relationships" aria-label="Link to this section">#</a></h2>
+<p>The model starts with none. Select <strong>Manage relationships</strong> on the <strong>Home</strong> tab, then <strong>New relationship</strong>, and add the three below. For each one, pick the <strong>From table</strong> and click its column, pick the <strong>To table</strong> (the same column is selected for you), keep the defaults (<strong>Many to one</strong>, <strong>Single</strong>, active), and select <strong>Save</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>From table (many)</th>
+<th>To table (one)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fact_sales[DateKey]</code></td>
+<td><code>dim_date[DateKey]</code></td>
+</tr>
+<tr>
+<td><code>fact_sales[CustomerKey]</code></td>
+<td><code>dim_customer[CustomerKey]</code></td>
+</tr>
+<tr>
+<td><code>fact_sales[ProductKey]</code></td>
+<td><code>dim_product[ProductKey]</code></td>
+</tr>
+</tbody></table></div>
+<p><button class="zoom" type="button"><img src="images/new-relationship.png" alt="New relationship window joining fact_sales DateKey to dim_date DateKey, many to one with a single filter direction, and the Save button" width="840" height="828" loading="lazy" decoding="async"></button></p>
+<p>When all three exist, the model diagram looks like this:</p>
+<p><button class="zoom" type="button"><img src="images/model-view.png" alt="Model diagram with fact_sales joined to dim_date, dim_customer, and dim_product" width="1400" height="425" loading="lazy" decoding="async"></button></p>
+<h2 id="3-prepare-the-model">3. Prepare the model<a class="anchor" href="#3-prepare-the-model" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><p>Next to <code>dim_date</code>, select <strong>More options</strong> &gt; <strong>Mark as date table</strong>, turn it <strong>On</strong>, choose <code>Date</code>, and select <strong>Save</strong>.</p>
+<p><button class="zoom" type="button"><img src="images/mark-date-table.png" alt="dim_date More options menu with Mark as date table, and the pane with the switch turned on and the Date column chosen" width="1400" height="433" loading="lazy" decoding="async"></button></p>
+</li>
+<li><p>Select <code>MonthName</code>. In <strong>Properties</strong>, expand <strong>Advanced</strong> and set <strong>Sort by column</strong> to <code>Month</code>.</p>
+</li>
+<li><p>Hide the six key columns. They only join tables, so report authors and the data agent should not see them. They are the columns ending in <code>Key</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Columns to hide</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fact_sales</code></td>
+<td><code>DateKey</code>, <code>CustomerKey</code>, <code>ProductKey</code></td>
+</tr>
+<tr>
+<td><code>dim_date</code></td>
+<td><code>DateKey</code></td>
+</tr>
+<tr>
+<td><code>dim_customer</code></td>
+<td><code>CustomerKey</code></td>
+</tr>
+<tr>
+<td><code>dim_product</code></td>
+<td><code>ProductKey</code></td>
+</tr>
+</tbody></table></div>
+<p>Hide them all at once. In the <strong>Data</strong> pane, select one key column, hold <strong>Ctrl</strong> and select the other five (expand each table first), then in <strong>Properties &gt; General</strong> switch <strong>Is hidden</strong> to <strong>Yes</strong>. Each of the six columns then shows a crossed-out eye icon. (You can also hide one column at a time with its eye icon, but wait for each icon to change before the next click.) A hidden column stays in the model and keeps its relationship; it only disappears from the report&#39;s field list.</p>
+</li>
+</ol>
+<h2 id="4-add-the-measures">4. Add the measures<a class="anchor" href="#4-add-the-measures" aria-label="Link to this section">#</a></h2>
+<p>A measure is a calculation that responds to the filters in a report, such as total revenue for the selected year. You add all five in one step with the <strong>DAX query view</strong>.</p>
+<ol>
+<li>At the bottom of the model editor, select <strong>DAX query view</strong>.</li>
+<li>Select everything in the editor (<strong>Ctrl+A</strong>) and paste the block below.</li>
+<li>Select <strong>Run</strong>. The result row is your check: revenue <code>20,928,022.43</code>, units <code>32,718</code>, tax <code>1,674,241.85</code>, orders <code>16,459</code>, and average order revenue <code>1,271.52</code>.</li>
+<li>Select <strong>Update model with changes (5)</strong>, then <strong>Update model</strong> in the confirmation window. The counter drops to 0 and the five measures appear under <code>fact_sales</code> in the <strong>Data</strong> pane.</li>
+</ol>
+<div class="code"><div class="code-head"><span>DAX</span><button class="copy" type="button">Copy</button></div><pre><code class="language-dax">DEFINE
+    MEASURE fact_sales[Total Revenue] = SUM(fact_sales[Revenue])
+    MEASURE fact_sales[Total Units] = SUM(fact_sales[Quantity])
+    MEASURE fact_sales[Total Tax] = SUM(fact_sales[Tax])
+    MEASURE fact_sales[Order Count] = DISTINCTCOUNT(fact_sales[SalesOrderNumber])
+    MEASURE fact_sales[Average Order Revenue] = DIVIDE([Total Revenue], [Order Count])
+
+EVALUATE
+ROW(
+    &quot;Total Revenue&quot;, [Total Revenue],
+    &quot;Total Units&quot;, [Total Units],
+    &quot;Total Tax&quot;, [Total Tax],
+    &quot;Order Count&quot;, [Order Count],
+    &quot;Average Order Revenue&quot;, [Average Order Revenue]
+)</code></pre></div>
+<p><button class="zoom" type="button"><img src="images/dax-query-view.png" alt="DAX query view with the pasted block, Run, Update model with changes (5), and the result row" width="2065" height="928" loading="lazy" decoding="async"></button></p>
+<p>Revenue excludes tax. The sample has no cost or ship-date fields. Prefer to add them one by one? Select <code>fact_sales</code>, then <strong>New measure</strong> on the <strong>Home</strong> tab, paste a single line such as <code>Total Revenue = SUM(fact_sales[Revenue])</code> into the formula bar, and select <strong>Commit</strong>.</p>
+<h2 id="5-build-the-report">5. Build the report<a class="anchor" href="#5-build-the-report" aria-label="Link to this section">#</a></h2>
+<p>Build the report by hand (option A) or ask Copilot to build it (option B). Option B needs Copilot, so it follows the same capacity rules as Lab 6; option A works on any capacity. Both start the same way:</p>
+<ol>
+<li><p>In the workspace, select <strong>More options</strong> (...) next to <code>workshop_sales_model</code> &gt; <strong>Create report</strong>. Select <strong>Save this report</strong>, name it as below, select <strong>Save</strong>, then switch <strong>Viewing</strong> to <strong>Editing</strong>.</p>
+<div class="code"><div class="code-head"><span>Text</span><button class="copy" type="button">Copy</button></div><pre><code class="language-text">workshop_sales_report</code></pre></div>
+</li>
+</ol>
+<h3 id="option-a-build-it-by-hand">Option A: build it by hand<a class="anchor" href="#option-a-build-it-by-hand" aria-label="Link to this section">#</a></h3>
+<ol start="2" style="--start:2">
+<li>Add these visuals. Select an empty part of the page before each one, select the visual in <strong>Visualizations</strong>, then tick its fields in the <strong>Data</strong> pane:<ul>
+<li><strong>Card</strong>: <code>Total Revenue</code></li>
+<li><strong>Clustered bar chart</strong>: <code>dim_product[Category]</code> and <code>Total Revenue</code></li>
+<li><strong>Line chart</strong>: <code>dim_date[Date]</code> and <code>Total Revenue</code></li>
+<li><strong>Slicer</strong>: <code>dim_date[Year]</code></li>
+<li><strong>Table</strong>: <code>Year</code>, <code>Total Revenue</code>, <code>Total Units</code>, and <code>Order Count</code></li>
+</ul>
+</li>
+<li>The year slicer is a range. Type 2020 in both <strong>Start</strong> and <strong>End</strong> and press Enter: every visual follows. Then select <strong>Clear selections</strong> in the slicer&#39;s header to return to 2019–2021.</li>
+</ol>
+<p>With the full range selected, the report looks like this:</p>
+<p><button class="zoom" type="button"><img src="images/report.png" alt="The finished report: a revenue card, a bar chart by category, a line chart by date, a year slicer, and a table of revenue, units, and orders by year" width="1400" height="787" loading="lazy" decoding="async"></button></p>
+<h3 id="option-b-ask-copilot-to-build-it">Option B: ask Copilot to build it<a class="anchor" href="#option-b-ask-copilot-to-build-it" aria-label="Link to this section">#</a></h3>
+<p><strong>Requirements:</strong> the same as Lab 6 (<a href="../lab-0/#4-check-the-lab-6-requirements">Lab 0, step 4</a>): your workspace on a paid F2-or-higher (or P1-or-higher) capacity, or you assigned to a Fabric Copilot capacity, and the Copilot tenant settings turned on. A trial capacity does not work. You need edit access to the workspace.</p>
+<p>Copilot builds report pages from the fields and <strong>measures</strong> already in the model, so do sections 1 to 4 first: the five measures are what it uses for its numbers, and the hidden keys keep it from offering them as fields.</p>
+<ol start="2" style="--start:2">
+<li><p>In <strong>Editing</strong> mode, select <strong>Copilot</strong> in the ribbon to open the Copilot pane.</p>
+</li>
+<li><p>Paste this prompt and send it:</p>
+<div class="code"><div class="code-head"><span>Text</span><button class="copy" type="button">Copy</button></div><pre><code class="language-text">Create a sales overview page for workshop_sales_model. At the top, show cards for Total Revenue, Total Units, Order Count and Average Order Revenue. Below them add: a bar chart of Total Revenue by product Category, a line chart of Total Revenue by month, a column chart of Total Revenue by Year, and a table of the ten products with the highest Total Revenue. Add a slicer for Year. Give every visual a clear title.</code></pre></div>
+</li>
+<li><p>Review the page. Check the card for Total Revenue against <code>20,928,022.43</code>, and make sure every visual has a title. If something is off, ask for a change in the pane, for example <code>Change the line chart to show Total Units</code>, or <code>Make the table show Category as well</code>.</p>
+</li>
+<li><p>Optional second request, to add a written summary: <code>Add a page that summarizes revenue by year and by category in a short narrative.</code></p>
+</li>
+<li><p>Select <strong>Save</strong> when you are happy with the report.</p>
+</li>
+</ol>
+<p>Copilot&#39;s answers vary from run to run, so your page will not match the screenshot above exactly. If Copilot is not available to you, build the report with option A. A prompt-free shortcut is also available: in the workspace, select <strong>More options</strong> (...) next to <code>workshop_sales_model</code> &gt; <strong>Auto-create report</strong>.</p>
+<h2 id="if-a-refresh-or-a-visual-shows-an-error">If a refresh or a visual shows an error<a class="anchor" href="#if-a-refresh-or-a-visual-shows-an-error" aria-label="Link to this section">#</a></h2>
+<p>If a visual cannot load, or the model reports an error during refresh, wait a minute and try again, for example by reloading the report. The model was just created or its tables were just rewritten, and it can take a short while to catch up. If the error stays, select <strong>More options</strong> (...) next to <code>workshop_sales_model</code> &gt; <strong>Refresh history</strong> to see the message, and confirm that the four gold tables still exist in <code>workshop_lakehouse</code> (rerunning Lab 4 replaces them). A refresh does not copy data; it only re-reads the tables&#39; metadata (see the Direct Lake note in section 1).</p>
+<section class="checkpoint-card"><h2 id="checkpoint" class="checkpoint">Checkpoint<a class="anchor" href="#checkpoint" aria-label="Link to this section">#</a></h2>
+<ul>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-5-c0"><span>The model has three active many-to-one relationships.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-5-c1"><span>The card shows <strong>$20.9280224307M</strong>, and (option A) the table&#39;s total row shows <strong>$20,928,022.4307</strong>. With Copilot (option B), the Total Revenue card shows about <strong>$20.93M</strong>.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-5-c2"><span>(Option A) The table shows revenue of <strong>3,863,120.2134</strong>, <strong>6,372,462.1414</strong>, and <strong>10,692,440.0759</strong> for 2019–2021, and <strong>12,525</strong> orders in 2021.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-5-c3"><span>A year selection changes every visual.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-5-c4"><span>The model and report are saved.</span></label></li>
+</ul>
+</section>
+
+</div>
+<nav class="pager" aria-label="Lab navigation"><a class="pager-link prev" rel="prev" href="../lab-4/"><span>Previous</span><strong>Lab 4 · Spark analysis and gold modeling</strong></a><a class="pager-link next" rel="next" href="../lab-6/"><span>Next</span><strong>Lab 6 · Data agent on the semantic model</strong></a></nav>
+</article>
+<aside class="rail" aria-label="On this page"><p>On this page</p><ol><li><a href="#before-you-start">Before you start</a></li><li><a href="#1-create-the-model">1. Create the model</a></li><li><a href="#2-add-the-relationships">2. Add the relationships</a></li><li><a href="#3-prepare-the-model">3. Prepare the model</a></li><li><a href="#4-add-the-measures">4. Add the measures</a></li><li><a href="#5-build-the-report">5. Build the report</a></li><li><a href="#if-a-refresh-or-a-visual-shows-an-error">If a refresh or a visual shows an error</a></li><li><a href="#checkpoint">Checkpoint</a></li></ol></aside>
+</div>
+</main>
+</div>
+<footer class="footer">
+  <p>Hands-on labs for Microsoft Fabric. Sample data from <a href="../../datasets/">Microsoft Learning</a>. <a href="https://github.com/apkola29/fabric-workshop-1/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://github.com/apkola29/fabric-workshop-1/blob/main/labs/lab-5/README.md" target="_blank" rel="noopener noreferrer">View this page on GitHub<span class="sr-only"> (opens in a new tab)</span></a> · <button class="reset" type="button">Reset my progress</button></p>
+</footer>
+<script src="../../static/site.js?v=8e41874b" defer></script>
+</body>
+</html>

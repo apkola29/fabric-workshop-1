@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 0 · Prerequisites | Fabric Workshop</title>
+<meta name="description" content="Lab 0: sign in, create your workspace and lakehouse, and check the Lab 6 requirements.">
+<meta property="og:title" content="Lab 0 · Prerequisites | Fabric Workshop">
+<meta property="og:description" content="Lab 0: sign in, create your workspace and lakehouse, and check the Lab 6 requirements.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../static/favicon.svg?v=8e41874b" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('fw-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../../static/site.css?v=8e41874b">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sidebar"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Menu</span></button>
+  <a class="brand" href="../../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="21" width="26" height="7" rx="2" fill="#b87333"/><rect x="3" y="12.5" width="26" height="7" rx="2" fill="#a7adb5"/><rect x="3" y="4" width="26" height="7" rx="2" fill="#e0b13a"/></svg><span>Fabric Workshop</span></a>
+  <div class="top-actions">
+    <a class="top-link" href="../../troubleshooting/">Troubleshooting</a>
+    <a class="top-link" href="https://github.com/apkola29/fabric-workshop-1" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" transform="scale(1.25)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span><span class="sr-only"> (opens in a new tab)</span></a>
+    <button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode"><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<div class="shell">
+<nav id="sidebar" class="sidebar" aria-label="Workshop">
+  <ul class="overview"><li><a href="../../">Overview</a></li></ul>
+  <p class="group">Labs</p>
+  <ol class="labnav"><li data-lab="lab-0"><a href="../../labs/lab-0/" aria-current="page"><span class="num">0</span><span class="label">Prerequisites</span><span class="progress" data-progress="lab-0" data-total="4"><span class="count">0/4</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-1"><a href="../../labs/lab-1/"><span class="num">1</span><span class="label">Upload files and create tables</span><span class="progress" data-progress="lab-1" data-total="3"><span class="count">0/3</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-2"><a href="../../labs/lab-2/"><span class="num">2</span><span class="label">Copy a file into a table with a pipeline</span><span class="progress" data-progress="lab-2" data-total="3"><span class="count">0/3</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-3"><a href="../../labs/lab-3/"><span class="num">3</span><span class="label">Clean bronze into silver with a notebook</span><span class="progress" data-progress="lab-3" data-total="4"><span class="count">0/4</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-4"><a href="../../labs/lab-4/"><span class="num">4</span><span class="label">Spark analysis and gold modeling</span><span class="progress" data-progress="lab-4" data-total="5"><span class="count">0/5</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-5"><a href="../../labs/lab-5/"><span class="num">5</span><span class="label">Semantic model and report</span><span class="progress" data-progress="lab-5" data-total="5"><span class="count">0/5</span><span class="sr-only"> checkpoint items ticked</span></span></a></li><li data-lab="lab-6"><a href="../../labs/lab-6/"><span class="num">6</span><span class="label">Data agent on the semantic model</span><span class="progress" data-progress="lab-6" data-total="6"><span class="count">0/6</span><span class="sr-only"> checkpoint items ticked</span></span></a></li></ol>
+  <p class="group">More</p>
+  <ul class="more"><li><a href="../../troubleshooting/">Troubleshooting and cleanup</a></li><li><a href="../../datasets/">Datasets</a></li></ul>
+</nav>
+<main id="main" class="main">
+<div class="article"><article class="doc">
+<header class="lab-head"><p class="eyebrow">Lab 0</p><h1>Prerequisites</h1><ul class="chips"><li><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="sr-only">Time: </span>15–25 minutes</span></li><li><svg class="icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11 2 4.5 11H9l-1 7 6.5-9H10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><span class="sr-only">Capacity: </span>Trial or paid</span></li></ul><p class="goal"><strong>Goal:</strong> sign in, create your workspace and lakehouse, and check the Lab 6 requirements.</p></header>
+
+<div class="content">
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>A current Edge or Chrome browser.</li>
+<li>A Microsoft <strong>work or school account</strong> with Fabric access, or eligibility for a Fabric trial.</li>
+<li>For Lab 6 only: a <strong>paid</strong> capacity (or a Fabric Copilot capacity you are assigned to) and Copilot settings that your administrator turns on. <a href="#4-check-the-lab-6-requirements">Step 4</a> lists them; ask early, because a change can take up to an hour.</li>
+</ul>
+<p>Nothing else to install: no Python, Power BI Desktop, or command-line tools. Each lab that needs a file tells you where to download it.</p>
+<h2 id="1-sign-in">1. Sign in<a class="anchor" href="#1-sign-in" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Open <a href="https://app.fabric.microsoft.com" target="_blank" rel="noopener noreferrer">Microsoft Fabric<span class="sr-only"> (opens in a new tab)</span></a> and sign in with your work or school account.</li>
+<li>If you already have an active Fabric trial or paid capacity, skip to <a href="#2-create-your-workspace">Create your workspace</a>.</li>
+<li>Otherwise, open the profile menu in the upper-right corner and choose <strong>Start trial</strong>, then <strong>Fabric and Power BI</strong>. <strong>Power BI only</strong> does not include Fabric items such as a lakehouse. Review the terms and region, then select <strong>Activate</strong>.</li>
+</ol>
+<p><button class="zoom" type="button"><img src="images/start-trial.png" alt="Profile menu with Start trial expanded to show Fabric and Power BI" width="513" height="525" loading="lazy" decoding="async"></button></p>
+<p><button class="zoom" type="button"><img src="images/activate-trial.png" alt="Fabric trial activation dialog with the capacity region and Activate button" width="1036" height="978" loading="lazy" decoding="async"></button></p>
+<p>The <a href="https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial" target="_blank" rel="noopener noreferrer">Fabric trial<span class="sr-only"> (opens in a new tab)</span></a> lasts 60 days and covers Labs 0–5; Lab 6 needs a paid capacity or a Fabric Copilot capacity (see <a href="#4-check-the-lab-6-requirements">step 4</a>). If <strong>Start trial</strong> is not available, ask your Fabric administrator for access to a trial or paid capacity.</p>
+<h2 id="2-create-your-workspace">2. Create your workspace<a class="anchor" href="#2-create-your-workspace" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Select <strong>Workspaces</strong> (under the <strong>...</strong> menu if you do not see it), then <strong>New workspace</strong>.</li>
+<li>Name it <code>fabric-workshop-&lt;initials&gt;</code>, with your own initials, for example <code>fabric-workshop-ak</code>. Workspace names must be unique in your organization, so each person or team member needs a different one; if Fabric says the name is taken, add a number. Wherever a lab says &quot;your workspace&quot;, it means this one. The pictures show the name <code>fabric-workshop</code>.</li>
+<li>Under <strong>Workspace type</strong>, keep <strong>Fabric</strong> for a paid capacity or select <strong>Fabric Trial</strong> for a trial. Check the capacity (choose one if the box is empty), then select <strong>Apply</strong>. The <strong>Advanced</strong> section is already open; selecting it closes it.</li>
+</ol>
+<p><button class="zoom" type="button"><img src="images/workspace-type.png" alt="Workspace creation form showing the Fabric and Fabric Trial options" width="693" height="294" loading="lazy" decoding="async"></button></p>
+<p>The picture shows the paid <strong>Fabric</strong> option. You can check the type later under <strong>Workspace settings &gt; Workspace type</strong>: <strong>Current workspace type</strong> says <strong>Fabric</strong>, and <strong>Details</strong> shows the capacity. A Pro-only or PPU-only workspace has no Fabric compute.</p>
+<h2 id="3-create-your-lakehouse">3. Create your lakehouse<a class="anchor" href="#3-create-your-lakehouse" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><p>In the workspace, choose <strong>New item</strong> and type <code>lakehouse</code> in <strong>Filter by keyword</strong>. Select the tile named exactly <strong>Lakehouse</strong> (not the first tile), and name it:</p>
+<div class="code"><div class="code-head"><span>Text</span><button class="copy" type="button">Copy</button></div><pre><code class="language-text">workshop_lakehouse</code></pre></div>
+</li>
+<li><p>Keep <strong>Lakehouse schemas</strong> checked and choose <strong>Create</strong>.</p>
+</li>
+<li><p>Confirm you can see <strong>Files</strong> and <strong>Tables</strong>, with <code>dbo</code> under <strong>Tables</strong>. Ignore <strong>Context</strong>, <strong>SystemContext</strong>, and the banners.</p>
+</li>
+</ol>
+<p><button class="zoom" type="button"><img src="images/new-lakehouse.png" alt="New Lakehouse dialog showing workshop_lakehouse with Lakehouse schemas checked" width="1152" height="620" loading="lazy" decoding="async"></button></p>
+<p>Use the same workspace and lakehouse throughout the workshop.</p>
+<h2 id="4-check-the-lab-6-requirements">4. Check the Lab 6 requirements<a class="anchor" href="#4-check-the-lab-6-requirements" aria-label="Link to this section">#</a></h2>
+<p>Lab 6 creates a data agent. It works only when the requirements below are met, and most of them are tenant settings that only an administrator can change, so check them now. Labs 0–5 do not need them; without them, do Labs 0–5 and skip Lab 6.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>How to check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Capacity for the agent, <strong>either</strong> (a) your workspace is on a <strong>paid</strong> capacity: Fabric F2 or higher, or Power BI Premium P1 or higher with Fabric enabled; <strong>or</strong> (b) you are a user of a <a href="https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-copilot-capacity" target="_blank" rel="noopener noreferrer">Fabric Copilot capacity<span class="sr-only"> (opens in a new tab)</span></a> (F2 or higher, in your tenant&#39;s home region) that its capacity administrator assigned you to. A trial capacity does not count as paid.</td>
+<td>(a) <strong>Workspace settings &gt; Workspace type</strong>: <strong>Current workspace type</strong> says <strong>Fabric</strong> (not <strong>Fabric Trial</strong>), and <strong>Details</strong> shows the capacity. (b) Ask the capacity administrator to add you, or a group you belong to, as a Copilot user in the <a href="https://learn.microsoft.com/en-us/fabric/admin/capacity-settings" target="_blank" rel="noopener noreferrer">capacity settings<span class="sr-only"> (opens in a new tab)</span></a>. A user can be assigned to one Fabric Copilot capacity. Your workspace must still be on a Fabric capacity.</td>
+</tr>
+<tr>
+<td>The tenant setting <strong>Users can use Copilot and other features powered by Azure OpenAI</strong> is on.</td>
+<td>Ask your Fabric administrator.</td>
+</tr>
+<tr>
+<td>The tenant setting <strong>Capacities can be designated as Fabric Copilot capacities</strong> is on.</td>
+<td>Ask your Fabric administrator.</td>
+</tr>
+<tr>
+<td>Only if your capacity&#39;s region is outside the US and the EU data boundary: <strong>Data sent to Azure OpenAI can be processed outside your capacity&#39;s geographic region, compliance boundary, or national cloud instance</strong> and <strong>Data sent to Azure OpenAI can be stored outside your capacity&#39;s geographic region, compliance boundary, or national cloud instance</strong> are both on.</td>
+<td>Ask your Fabric administrator; the capacity&#39;s region is in its settings.</td>
+</tr>
+</tbody></table></div>
+<p>Administrators find these under <strong>OneLake catalog &gt; Govern &gt; Configurations &gt; Tenant settings</strong>. A change can take up to an hour to take effect. You also need read access to the data, which you have: you build the model in Lab 5. The full lists are in the <a href="https://learn.microsoft.com/en-us/fabric/data-science/how-to-create-data-agent#prerequisites" target="_blank" rel="noopener noreferrer">data agent prerequisites<span class="sr-only"> (opens in a new tab)</span></a> and the <a href="https://learn.microsoft.com/en-us/fabric/data-science/data-agent-tenant-settings" target="_blank" rel="noopener noreferrer">data agent tenant settings<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+<section class="checkpoint-card"><h2 id="checkpoint--ready-to-begin" class="checkpoint">Checkpoint — ready to begin<a class="anchor" href="#checkpoint--ready-to-begin" aria-label="Link to this section">#</a></h2>
+<ul>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-0-c0"><span>I can sign in to Fabric.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-0-c1"><span>My workspace <code>fabric-workshop-&lt;initials&gt;</code> is assigned to an active trial or paid capacity.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-0-c2"><span><code>workshop_lakehouse</code> has schemas enabled and shows <strong>Files</strong> and <strong>Tables</strong>.</span></label></li>
+<li class="task"><label><input class="check" type="checkbox" data-id="lab-0-c3"><span>For Lab 6: my workspace is on a paid capacity (F2 or higher) or I am assigned to a Fabric Copilot capacity, and my administrator has confirmed the Copilot settings, or I will skip Lab 6.</span></label></li>
+</ul>
+<p>If something is missing, see <a href="../../troubleshooting/">troubleshooting</a>.</p>
+</section>
+
+</div>
+<nav class="pager" aria-label="Lab navigation"><a class="pager-link prev" rel="prev" href="../../"><span>Previous</span><strong>Overview</strong></a><a class="pager-link next" rel="next" href="../lab-1/"><span>Next</span><strong>Lab 1 · Upload files and create tables</strong></a></nav>
+</article>
+<aside class="rail" aria-label="On this page"><p>On this page</p><ol><li><a href="#before-you-start">Before you start</a></li><li><a href="#1-sign-in">1. Sign in</a></li><li><a href="#2-create-your-workspace">2. Create your workspace</a></li><li><a href="#3-create-your-lakehouse">3. Create your lakehouse</a></li><li><a href="#4-check-the-lab-6-requirements">4. Check the Lab 6 requirements</a></li><li><a href="#checkpoint--ready-to-begin">Checkpoint — ready to begin</a></li></ol></aside>
+</div>
+</main>
+</div>
+<footer class="footer">
+  <p>Hands-on labs for Microsoft Fabric. Sample data from <a href="../../datasets/">Microsoft Learning</a>. <a href="https://github.com/apkola29/fabric-workshop-1/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://github.com/apkola29/fabric-workshop-1/blob/main/labs/lab-0/README.md" target="_blank" rel="noopener noreferrer">View this page on GitHub<span class="sr-only"> (opens in a new tab)</span></a> · <button class="reset" type="button">Reset my progress</button></p>
+</footer>
+<script src="../../static/site.js?v=8e41874b" defer></script>
+</body>
+</html>
