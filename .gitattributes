@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.csv -text
+*.tsv -text
+*.sql -text
+
+# The ZIP that GitHub builds (Code > Download ZIP) holds only the files participants use:
+# each lab's assets (CSV files and notebooks) and the LICENSE.
+/.gitattributes export-ignore
+/README.md export-ignore
+/DATASETS.md export-ignore
+/TROUBLESHOOTING.md export-ignore
+/site export-ignore
+/labs/*/README.md export-ignore
+/labs/*/images export-ignore
